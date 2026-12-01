@@ -13,7 +13,7 @@ Your team has been tasked with analyzing recent network traffic logs to investig
     | metadata type=sourcetypes | table sourcetype
     ```
     
-    ![image.png](NerisBot%20Lab/image.png)
+    ![image.png](./images/image.png)
     
 - đề nói có một ip đang tải xuống nhiều file thực thi, nên mình sẽ tìm trong suricata và lọc ra user agent, url trong lưu lượng
     
@@ -22,7 +22,7 @@ Your team has been tasked with analyzing recent network traffic logs to investig
     | stats values(http.http_user_agent) as user_agents, values(http.url) as urls, values(src_ip) as server by dest_ip
     ```
     
-    ![image.png](NerisBot%20Lab/image%201.png)
+    ![image.png](./images/image%201.png)
     
 - mình thấy có địa chỉ này tải nhiều file .exe về và nó sử dụng trình duyệt Microsoft Internet Explorer 6.0 quá là cũ. Nên đây có thể là máy đã bị compromised và đang tải các file thực thi chứa mã độc về.
 
@@ -38,7 +38,7 @@ Your team has been tasked with analyzing recent network traffic logs to investig
     sourcetype="suricata" event_type=dns 195.88.191.59
     ```
     
-    ![image.png](NerisBot%20Lab/image%202.png)
+    ![image.png](./images/image%202.png)
     
 
 ⇒ đáp án: `nocomcom.com`
@@ -66,9 +66,9 @@ sourcetype="zeek:files" AND tx_hosts IN ("195.88.191.59", "60.190.223.75", "94.6
 - tx_hosts (Transmitting Hosts): máy gửi tệp
 - rx_hosts (Receiving Hosts): máy nhận tệp
 
-![image.png](NerisBot%20Lab/image%203.png)
+![image.png](./images/image%203.png)
 
-![image.png](NerisBot%20Lab/image%204.png)
+![image.png](./images/image%204.png)
 
 - mình kiểm tra thì có 5 hash là mã độc
 
@@ -84,7 +84,7 @@ sourcetype="zeek:files" AND tx_hosts IN ("195.88.191.59", "60.190.223.75", "94.6
     sourcetype="suricata" event_type="http" dest_ip="195.88.191.59" url="/kx4.txt"
     ```
     
-    ![image.png](NerisBot%20Lab/image%205.png)
+    ![image.png](./images/image%205.png)
     
 - tìm được bytes của file này thì mình sẽ tìm đúng số byte trong zeek:files
 
@@ -92,11 +92,11 @@ sourcetype="zeek:files" AND tx_hosts IN ("195.88.191.59", "60.190.223.75", "94.6
 sourcetype="zeek:files" seen_bytes=37376
 ```
 
-![image.png](NerisBot%20Lab/image%206.png)
+![image.png](./images/image%206.png)
 
 - md5 = 564048b35da9d447f2e861d5896d908d
 - vì đề yêu cầu sha256 nên mình tra trên virustotal
 
-![image.png](NerisBot%20Lab/image%207.png)
+![image.png](./images/image%207.png)
 
 ⇒ đáp án: `6fbc4d506f4d4e0a64ca09fd826408d3103c1a258c370553583a07a4cb9a6530`

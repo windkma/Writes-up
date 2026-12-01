@@ -8,7 +8,7 @@ Once the attacker had elevated access, the attacker launched a DCsync attack to 
 
 Throughout the investigation, tracking the attacker's activities and creating a comprehensive timeline is crucial. This will provide valuable insights into the attack and aid in identifying potential gaps in the network's security.
 
-![image.png](FalconEye%20Lab/image.png)
+![image.png](./images/image.png)
 
 ---
 
@@ -31,11 +31,11 @@ index=* 4624 LogonType=9
     ```
     
 
-![image.png](FalconEye%20Lab/image%201.png)
+![image.png](./images/image%201.png)
 
 - qua kiểm tra thì mình thấy CLIENT02 có nhiều hoạt động đáng ngờ của hành vi discovery.
 
-![image.png](FalconEye%20Lab/image%202.png)
+![image.png](./images/image%202.png)
 
 ⇒ đáp án: `Abdullah-work\HelpDesk`
 
@@ -58,7 +58,7 @@ index=* 4624 LogonType=9
     ```
     
 
-![image.png](FalconEye%20Lab/image%203.png)
+![image.png](./images/image%203.png)
 
 - port 389 là giao thức LDAP, việc một host truy vấn nhiều DLAP như này chứng tỏ là hành vi liệt kê AD.
 
@@ -66,7 +66,7 @@ index=* 4624 LogonType=9
 index=* host=CLIENT02 EventCode=4104
 ```
 
-![image.png](FalconEye%20Lab/image%204.png)
+![image.png](./images/image%204.png)
 
 - công cụ phổ biến để liệt kê AD băng powershell là Bloodhound
 
@@ -90,7 +90,7 @@ index=* host=CLIENT02 EventCode=4104
     | sort _time
     ```
     
-    ![image.png](FalconEye%20Lab/image%205.png)
+    ![image.png](./images/image%205.png)
     
 - tìm thấy lệnh tạo dịch vụ chạy tự động bằng sc.exe mà không đưa binpath vào dấu “”, lệnh đúng phải là
     
@@ -106,7 +106,7 @@ index=* host=CLIENT02 EventCode=4104
     | sort _time
     ```
     
-    ![image.png](FalconEye%20Lab/image%206.png)
+    ![image.png](./images/image%206.png)
     
 
 ⇒ đáp án: `Automate-Basic-Monitoring.exe`
@@ -117,7 +117,7 @@ index=* host=CLIENT02 EventCode=4104
 > 
 - đề bài yêu cầu tìm sha256 của tiến trình ở câu trên
 
-![image.png](FalconEye%20Lab/image%207.png)
+![image.png](./images/image%207.png)
 
 - có thể file thực thi C:\program.exe này được thay đổi nên hash khác
 
@@ -132,7 +132,7 @@ index=* host=CLIENT02 EventCode=4104
 index=* host=CLIENT02 EventCode=11 fun.exe
 ```
 
-![image.png](FalconEye%20Lab/image%208.png)
+![image.png](./images/image%208.png)
 
 ⇒ đáp án: `2023-05-10 05:08`
 
@@ -150,7 +150,7 @@ index=* host=CLIENT02 EventCode=1 NOT ("*splunk*")
 
 - mình đã dump các tiến trình ra và xem bằng Timeline Explorer cho dễ nhìn
 
-![image.png](FalconEye%20Lab/image%209.png)
+![image.png](./images/image%209.png)
 
 - fun.exe có thể là mimikatz.exe bị đổi tên, chạy module lsadump:dcsyn của mimikatz để giả mạo dc yêu cầu lấy dữ liệu xác thực
 
@@ -174,19 +174,19 @@ index=* host=CLIENT02 EventCode=1 NOT ("*splunk*")
 index=* EventCode=4768
 ```
 
-![image.png](FalconEye%20Lab/image%2010.png)
+![image.png](./images/image%2010.png)
 
 - 0x12 (AES256-CTS-HMAC-SHA1-96) là mức mã hóa tiêu chuẩn, còn 0x17 (RC4-HMAC) là mức mã hóa sử dụng luôn NTLM hash để làm khóa.
 - kiểm tra event đó
 
-![image.png](FalconEye%20Lab/image%2011.png)
+![image.png](./images/image%2011.png)
 
 ```powershell
 index=* Mohammed AES256
 | table _time user cmdline
 ```
 
-![image.png](FalconEye%20Lab/image%2012.png)
+![image.png](./images/image%2012.png)
 
 - phát hiện công cụ Rubeus đổi tên thành Microsoft-Update.exe
 
@@ -197,7 +197,7 @@ index=* Mohammed AES256
 > *Q10: What service did the attacker abuse to access the Client03 machine as Administrator?*
 > 
 
-![image.png](FalconEye%20Lab/image%2013.png)
+![image.png](./images/image%2013.png)
 
 - đây là kỹ thuật tấn công Kerberos Constrained Delegation (ủy quyền có giới hạn) bằng công cụ Rubeus, giúp kẻ tấn công lợi dụng quyền ủy quyền của máy tính Client02$ để mạo danh Administrator và chiếm quyền điều khiển từ xa máy Client03.
 - Cấu hình ủy quyền là tính năng trong Active Directory cho phép một dịch vụ hoặc một máy tính (như máy chủ web, máy chủ ứng dụng) được phép thay mặt người dùng cuối đi xác thực và truy cập vào một dịch vụ khác trong mạng mà không bắt người dùng phải nhập lại mật kkhẩu
@@ -231,7 +231,7 @@ index=* Mohammed AES256
 > *Q13: What ticket name did the attacker generate to access the parent DC as Administrator?*
 > 
 
-![image.png](FalconEye%20Lab/image%2014.png)
+![image.png](./images/image%2014.png)
 
 ```powershell
 "C:\Users\HelpDesk\Better-to-trust.exe" "kerberos::golden /user:Administrator /domain:Abdullah.Ali.Alhakami /sid:S-1-5-21-1316629931-576095952-2750207263 /sids:S-1-5-21-2314577697-1335098093-3289815499-519 /rc4:8a1a8ab21f32a13a8d83254d33448424 service:krbtgt /target:Ali.Alhakami /ticket:trust-test2.kirbi"

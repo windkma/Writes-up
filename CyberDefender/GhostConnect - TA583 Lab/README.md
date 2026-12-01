@@ -16,9 +16,9 @@ On April 21, 2026, a FedBridge analyst grew suspicious after opening a link in t
     ```
     
 
-![image.png](GhostConnect%20-%20TA583%20Lab/image.png)
+![image.png](./images/image.png)
 
-![image.png](GhostConnect%20-%20TA583%20Lab/image%201.png)
+![image.png](./images/image%201.png)
 
 - mở một email trên một ứng dụng thì có thể là outlook, tên cũ của tiến trình outlook là outlook.exe và tên mới là olk.exe
     
@@ -27,7 +27,7 @@ On April 21, 2026, a FedBridge analyst grew suspicious after opening a link in t
     ```
     
 
-![image.png](GhostConnect%20-%20TA583%20Lab/image%202.png)
+![image.png](./images/image%202.png)
 
 - system là tài khoản hệ thống nên
 
@@ -44,7 +44,7 @@ index=* source="xmlwineventlog:microsoft-windows-sysmon/operational" olk.exe hos
 | sort _time
 ```
 
-![image.png](GhostConnect%20-%20TA583%20Lab/image%203.png)
+![image.png](./images/image%203.png)
 
 - mình thấy một đường link chạy trên chrome được sinh ra từ outlook, chứng tỏ người dùng đã ấn vào link này từ outlook
 
@@ -61,7 +61,7 @@ index=* source="xmlwineventlog:microsoft-windows-sysmon/operational" olk.exe hos
     ```
     
 
-![image.png](GhostConnect%20-%20TA583%20Lab/image%204.png)
+![image.png](./images/image%204.png)
 
 - ghi nhận chuyển hướng từ url ban đầu sang một vbscript /E-INVITE.vbs
 
@@ -78,7 +78,7 @@ index=* host="FB-WKS64" source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operatio
 | sort _time
 ```
 
-![image.png](GhostConnect%20-%20TA583%20Lab/image%205.png)
+![image.png](./images/image%205.png)
 
 - ghi nhận người dùng đã ấn vào tệp vbscript kia và script đó đã tạo ra powershell và chrome
 
@@ -105,7 +105,7 @@ index=* host="FB-WKS64" source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operatio
     ```
     
 
-![image.png](GhostConnect%20-%20TA583%20Lab/image%206.png)
+![image.png](./images/image%206.png)
 
 - mình thấy chrome tạo ra một file nén 7z và sau đó được giải nén thành FileServer.exe
 
@@ -123,9 +123,9 @@ index=* host="FB-WKS64" source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operatio
     | sort _time
     ```
     
-    ![image.png](GhostConnect%20-%20TA583%20Lab/image%207.png)
+    ![image.png](./images/image%207.png)
     
-    ![image.png](GhostConnect%20-%20TA583%20Lab/image%208.png)
+    ![image.png](./images/image%208.png)
     
 
 ⇒ đáp án: `vulntask`
@@ -135,7 +135,7 @@ index=* host="FB-WKS64" source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operatio
 > *Q8: The loader inspected the ACL on a single file, suggesting preparation for a hijack or overwrite. What is the full path of that file?*
 > 
 
-![image.png](GhostConnect%20-%20TA583%20Lab/image%209.png)
+![image.png](./images/image%209.png)
 
 - icacls là công cụ để kiểm tra các quyền trên file đó
 
@@ -146,7 +146,7 @@ index=* host="FB-WKS64" source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operatio
 > *Q9: AD enumeration was performed via a wrapper script that was iteratively re-staged in two different filesystem locations during the operation. List both full paths of adf.bat in the order they appeared.*
 > 
 
-![image.png](GhostConnect%20-%20TA583%20Lab/image%2010.png)
+![image.png](./images/image%2010.png)
 
 - attacker đã đưa các lệnh để chạy công cụ AdFind (bị đổi tên thành AF.exe) vào scirpt adf.bat để chạy một thể
 - AdFind là công cụ để liệt kê thông tin từ AD cũng như các thư mục LDAP khác
@@ -158,7 +158,7 @@ index=* host="FB-WKS64" source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operatio
 > *Q10: The wrapper script queried four distinct Active Directory object types using LDAP objectcategory filters. List the four objectcategory values in the order the assembly commands ran.*
 > 
 
-![image.png](GhostConnect%20-%20TA583%20Lab/image%2011.png)
+![image.png](./images/image%2011.png)
 
 ⇒ đáp án: `computer, person, organizationalUnit, group`
 
@@ -167,7 +167,7 @@ index=* host="FB-WKS64" source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operatio
 > *Q11: After execution, the first-stage loader retrieved and ran a second-stage implant. What is the full file path where it was written to disk?*
 > 
 
-![image.png](GhostConnect%20-%20TA583%20Lab/image%2012.png)
+![image.png](./images/image%2012.png)
 
 ⇒ đáp án: `C:\Users\chriskarma\AppData\Local\FileR.exe`
 
@@ -177,7 +177,7 @@ index=* host="FB-WKS64" source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operatio
 > 
 - view event đó và mình tìm được sha256 luôn
 
-![image.png](GhostConnect%20-%20TA583%20Lab/image%2013.png)
+![image.png](./images/image%2013.png)
 
 ⇒ đáp án: `8bab731ac2f7d015b81c2002f518fff06ea751a34a711907e80e98cf70b557db`
 
@@ -186,9 +186,9 @@ index=* host="FB-WKS64" source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operatio
 > *Q13: Using the second-stage loader hash from Q12, what malware family does Elastic identify on VirusTotal, and what is the sample’s First Submission timestamp (UTC)?*
 > 
 
-![image.png](GhostConnect%20-%20TA583%20Lab/image%2014.png)
+![image.png](./images/image%2014.png)
 
-![image.png](GhostConnect%20-%20TA583%20Lab/image%2015.png)
+![image.png](./images/image%2015.png)
 
 ⇒ đáp án`SilentConnect, 2026-03-10 18:48:19`
 
@@ -197,7 +197,7 @@ index=* host="FB-WKS64" source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operatio
 > *Q14: One of loaders retrieved an additional payload from a secondary C2 server distinct from the delivery infrastructure. What is the complete URL being fetched?*
 > 
 
-![image.png](GhostConnect%20-%20TA583%20Lab/image%2016.png)
+![image.png](./images/image%2016.png)
 
 ⇒ đáp án: `http://34.228.194.206:80/f`
 
@@ -214,7 +214,7 @@ index=* host="FB-WKS64" source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operatio
     ```
     
 
-![image.png](GhostConnect%20-%20TA583%20Lab/image%2017.png)
+![image.png](./images/image%2017.png)
 
 - thấy một đoạn lệnh reverse shell nhưng attacker nhầm payload cho linux
 
@@ -231,7 +231,7 @@ index=* host="FB-WKS64" source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operatio
 | sort _time
 ```
 
-![image.png](GhostConnect%20-%20TA583%20Lab/image%2018.png)
+![image.png](./images/image%2018.png)
 
 ⇒ đáp án: `2026-04-21 16:33`
 
@@ -248,7 +248,7 @@ index=* host="FB-WKS64" source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operatio
     ```
     
 
-![image.png](GhostConnect%20-%20TA583%20Lab/image%2019.png)
+![image.png](./images/image%2019.png)
 
 - attacker đã nén nhầm thư mục của user khác
 
@@ -266,6 +266,6 @@ index=* host="FB-WKS64" source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operatio
 > *Q19: The operator's PowerShell pipeline transformed the staged archive's bytes into a transmission-safe encoding before POSTing them out over HTTPS. What's the encoding scheme used and the full destination URL?*
 > 
 
-![image.png](GhostConnect%20-%20TA583%20Lab/image%2020.png)
+![image.png](./images/image%2020.png)
 
 ⇒ đáp án: `base64, https://52.59.253.168/upload`

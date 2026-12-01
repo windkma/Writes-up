@@ -27,16 +27,16 @@ In default environments, LDAP and Kerberos connection attempts are less likely t
 > 
 - lọc 4624 rồi xem event mới nhất
 
-![image.png](T1110-003%20Lab/image.png)
+![image.png](./images/image.png)
 
-![image.png](T1110-003%20Lab/image%201.png)
+![image.png](./images/image%201.png)
 
 ⇒ đáp án: `Administrator`
 
 > *Q2: What is the logon type of the failed logons?*
 > 
 
-![image.png](T1110-003%20Lab/image%202.png)
+![image.png](./images/image%202.png)
 
 ⇒ đáp án: `3`
 
@@ -44,28 +44,28 @@ In default environments, LDAP and Kerberos connection attempts are less likely t
 > 
 - mình xác định được có brute force từ ip 192.168.1.60
 
-![image.png](T1110-003%20Lab/image%203.png)
+![image.png](./images/image%203.png)
 
 - vì mình biết logontype là 3 nên có thể khoanh vùng được **SMB** (port 445), **WinRM** (port 5985/5986), **LDAP** (port 389), hoặc **RDP có bật NLA**.
 - event 1149 ghi lại quá trình khởi tạo phiên hoặc thiết lập kết nối RDP qua mạng, kiểm tra event id này, kết quả toàn bộ 7 event đều là địa chỉ ip của attacker.
 
-![image.png](T1110-003%20Lab/image%204.png)
+![image.png](./images/image%204.png)
 
 ⇒ đáp án: `RDP`
 
 > *Q4: How many users did the attacker succeed in getting their accounts?*
 > 
 
-![image.png](T1110-003%20Lab/image%205.png)
+![image.png](./images/image%205.png)
 
 ⇒ đáp án: `6`
 
 > *Q5: According to Microsoft. What is the description of the "Sub Status" code for event id 4625?*
 > 
 
-![image.png](T1110-003%20Lab/image%206.png)
+![image.png](./images/image%206.png)
 
-![image.png](T1110-003%20Lab/image%207.png)
+![image.png](./images/image%207.png)
 
 ⇒ đáp án: `User logon with misspelled or bad password`
 
@@ -76,9 +76,9 @@ In default environments, LDAP and Kerberos connection attempts are less likely t
 event.code:4625 and winlog.event_data.IpAddress:192.168.1.60
 ```
 
-![image.png](T1110-003%20Lab/image%208.png)
+![image.png](./images/image%208.png)
 
-![image.png](T1110-003%20Lab/image%209.png)
+![image.png](./images/image%209.png)
 
 ⇒ đáp án: `05:48`
 
