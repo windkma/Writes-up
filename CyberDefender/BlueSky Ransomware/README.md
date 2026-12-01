@@ -1,4 +1,4 @@
-# BlueSky Ransomware
+﻿# BlueSky Ransomware
 
 #### Scenario
 
@@ -7,7 +7,7 @@ A high-profile corporation that manages critical data and services across divers
 > *Q1: Knowing the source IP of the attack allows security teams to respond to potential threats quickly. Can you identify the source IP responsible for potential port scanning activity?*
 > 
 
-![image.png](image.png)
+![image.png](./images/image.png)
 
 - mình thấy ip .84 đang port scan trên ip .81
 
@@ -15,7 +15,7 @@ A high-profile corporation that manages critical data and services across divers
 
 - attacker đã scan thành công các port sau
 
-![image.png](image%201.png)
+![image.png](./images/image%201.png)
 
 - **445:** SMB
 - **139:** NetBIOS
@@ -26,22 +26,22 @@ A high-profile corporation that manages critical data and services across divers
 > *Q2: During the investigation, it's essential to determine the account targeted by the attacker. Can you identify the targeted account username?*
 > 
 
-![image.png](image%202.png)
+![image.png](./images/image%202.png)
 
 - trong bài này mình thấy có giao thức TDS dùng để truyền tải câu lệnh và phản hồi giữa máy client và database server.
 
-![image.png](image%203.png)
+![image.png](./images/image%203.png)
 
 - gói tin login chứa username và password để đăng nhập, gói SQL batch chứa dữ liệu các câu lệnh thực hiện trên database server.
 
-![image.png](image%204.png)
+![image.png](./images/image%204.png)
 
 `sa`
 
 > *Q3: We need to determine if the attacker succeeded in gaining access. Can you provide the correct password discovered by the attacker?*
 > 
 
-![image.png](image%205.png)
+![image.png](./images/image%205.png)
 
 `cyb3rd3f3nd3r$`
 
@@ -49,7 +49,7 @@ A high-profile corporation that manages critical data and services across divers
 > 
 - follow tcp stream
 
-![image.png](image%206.png)
+![image.png](./images/image%206.png)
 
 - mình thấy attacker có thực hiện câu lệnh
     
@@ -67,11 +67,11 @@ A high-profile corporation that manages critical data and services across divers
 > 
 - follow theo stream của lần đăng nhập tiếp theo của attacker thì mình thấy chúng echo lần lượt đoạn dữ liệu base64 vào \%TEMP%\SBjzh.b64, đây có thể là đoạn powershell bị encode b64
 
-![image.png](image%207.png)
+![image.png](./images/image%207.png)
 
 - mình kiểm tra event log và thấy event 400 ghi lại một egine powershell khởi động
 
-![image.png](image%208.png)
+![image.png](./images/image%208.png)
 
 - nhưng HostName ở đây lại là MSFConsole thay vì ConsoleHost, chứng tỏ phiên này được tạo ra bằng công cụ Metasploit Framework.
 - và đáng chú ý là tiến trình tạo ra engine powershell này lại không phải là powershell.exe mà là winlogon.exe, đây có thể là tấn công inject vào tiến trình winlogon.exe. SQL server ban đầu chỉ chạy dưới quyền user bình thường, sau khi tiêm vào winlogon thì đã có được quyền admin.
@@ -82,11 +82,11 @@ A high-profile corporation that manages critical data and services across divers
 > *Q6: Following privilege escalation, the attacker attempted to download a file. Can you identify the URL of this file downloaded?*
 > 
 
-![image.png](image%209.png)
+![image.png](./images/image%209.png)
 
 - trong file này là các lệnh powershell
 
-![image.png](image%2010.png)
+![image.png](./images/image%2010.png)
 
 - đoạn script này kiểm tra quyền bằng $priv có phải admin hay không
 - tắt các windows defender
@@ -98,14 +98,14 @@ A high-profile corporation that manages critical data and services across divers
 > *Q7: Understanding which group Security Identifier (SID) the malicious script checks to verify the current user's privileges can provide insights into the attacker's intentions. Can you provide the specific Group SID that is being checked?*
 > 
 
-![image.png](image%2011.png)
+![image.png](./images/image%2011.png)
 
 `S-1-5-32-544`  là SID của nhóm nhóm BUILTIN\Administrators mặc định trên windows.
 
 > *Q8: Windows Defender plays a critical role in defending against cyber threats. If an attacker disables it, the system becomes more vulnerable to further attacks. What are the registry keys used by the attacker to disable Windows Defender functionalities? Provide them in the same order found.*
 > 
 
-![image.png](image%2012.png)
+![image.png](./images/image%2012.png)
 
 `DisableAntiSpyware,DisableRoutinelyTakingAction,DisableRealtimeMonitoring,SubmitSamplesConsent,SpynetReporting`
 
@@ -135,11 +135,11 @@ Function CleanerEtc {
 > 
 - attacker thực thi http://87.96.21.84/ichigo-lite.ps1
 
-![image.png](image%2013.png)
+![image.png](./images/image%2013.png)
 
 - kiểm tra file này thì mình thấy nó có thực thi thêm Invoke-PowerDump.ps1
 
-![image.png](image%2014.png)
+![image.png](./images/image%2014.png)
 
 - đây là công cụ Posh-SecMod dùng để dump các hash của SAM từ registry
 
@@ -148,7 +148,7 @@ Function CleanerEtc {
 > *Q13: Understanding which credentials have been compromised is essential for assessing the extent of the data breach. What's the name of the saved text file containing the dumped credentials?*
 > 
 > 
-> ![image.png](image%2015.png)
+> ![image.png](./images/image%2015.png)
 > 
 - quay lại kiểm tra file ichigo-lite.ps1 thì có 2 đoạn base64, đoạn trên vẫn là tải Invoke-PowerDump.ps1 và thực thi trực tiếp. Đoạn thứ 2 là chạy lệnh
     
@@ -176,7 +176,7 @@ Function CleanerEtc {
 
 [https://www.virustotal.com/gui/file/3e035f2d7d30869ce53171ef5a0f761bfb9c14d94d9fe6da385e20b8d96dc2fb](https://www.virustotal.com/gui/file/3e035f2d7d30869ce53171ef5a0f761bfb9c14d94d9fe6da385e20b8d96dc2fb)
 
-![image.png](image%2016.png)
+![image.png](./images/image%2016.png)
 
 `# DECRYPT FILES BLUESKY #`
 

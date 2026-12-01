@@ -1,4 +1,4 @@
-# WireDive
+﻿# WireDive
 
 #### Scenario
 
@@ -26,7 +26,7 @@ WireDive is a combo traffic analysis exercise that contains various traces to he
 > 
 - trong bài này thì mình filter ra DHCP
 
-![image.png](image.png)
+![image.png](./images/image.png)
 
 - có gói tin DHCP release gửi từ client là thông báo cho dhcp server để giải phóng IP này. Dưới đó là các gói từ server lại đề xuất cho client để cấp phát IP và chấp nhận ACK.
 
@@ -41,30 +41,30 @@ WireDive is a combo traffic analysis exercise that contains various traces to he
 > 
 - địa chỉ MAC của client và server nằm trong tầng data link
 
-![image.png](image%201.png)
+![image.png](./images/image%201.png)
 
 #### File: dns.pcapng
 
 > *Q4: What is the response for the lookup for **flag.fruitinc.xyz**?*
 > 
 
-![image.png](image%202.png)
+![image.png](./images/image%202.png)
 
 - mình thấy có query bản ghi TXT và có response cho bản ghi TXT này, bản ghi TXT chứa dữ liệu text.
 
-![image.png](image%203.png)
+![image.png](./images/image%203.png)
 
 `ACOOLDNSFLAG`
 
 > *Q5: Which root server responds to the **google.com** query? Hostname.*
 > 
 
-![image.png](image%204.png)
+![image.png](./images/image%204.png)
 
 - gói tin 1 là query các root nameserver, sau đó được phản hồi lại danh sách các root nameserver
 - sau đó client gửi query A [google.com](http://google.com) tới root nameserver là 192.203.230.10, sau đó mình lên [checkip.com.vn](http://checkip.com.vn) để kiểm tra hostname của 192.203.230.10
 
-![image.png](image%205.png)
+![image.png](./images/image%205.png)
 
 #### File: smb.pcapng
 
@@ -82,7 +82,7 @@ WireDive is a combo traffic analysis exercise that contains various traces to he
 > 
 - mình filter mã lệnh để đọc file của smb là cmd = 8
 
-![image.png](image%206.png)
+![image.png](./images/image%206.png)
 
 `HelloWorld\TradeSecrets.txt`
 
@@ -90,11 +90,11 @@ WireDive is a combo traffic analysis exercise that contains various traces to he
 > 
 - filter các gói tin session setup để tìm **SAMBA\jtomato**
 
-![image.png](image%207.png)
+![image.png](./images/image%207.png)
 
 - sau khi session setup request thì server sẽ response một mã status, mình kiểm tra gói tin ngay sau đó là gói tin logon failure
 
-![image.png](image%208.png)
+![image.png](./images/image%208.png)
 
 `0xc000006d`
 
@@ -102,7 +102,7 @@ WireDive is a combo traffic analysis exercise that contains various traces to he
 > 
 - filter gói tin TREE_CONNECT bằng cmd = 3
 
-![image.png](image%209.png)
+![image.png](./images/image%209.png)
 
 - IPC$ là thư mục ảo ẩn dành cho các dịch vụ quản trị.
 
@@ -119,7 +119,7 @@ WireDive is a combo traffic analysis exercise that contains various traces to he
 > *Q10: What port is the shell listening on?*
 > 
 
-![image.png](image%2010.png)
+![image.png](./images/image%2010.png)
 
 - mình thấy ngay những gói tcp hand shark từ client kết nối tới server mở tại port 4444
 
@@ -129,7 +129,7 @@ WireDive is a combo traffic analysis exercise that contains various traces to he
 > 
 - follow luôn stream của hội thoại này
 
-![image.png](image%2011.png)
+![image.png](./images/image%2011.png)
 
 - mình thấy attacker có tải thêm netcat vào máy victim
 - sau đó họ tạo một cổng mạng tại 9999 và truyền dữ liệu của /etc/password, khi attacker kết nối tới port này thì dữ liệu của /etc/password sẽ tự được truyền lên máy attacker.
@@ -139,7 +139,7 @@ WireDive is a combo traffic analysis exercise that contains various traces to he
 > *Q12: What version of netcat is installed?*
 > 
 
-![image.png](image%2012.png)
+![image.png](./images/image%2012.png)
 
 `1.10-41.1`
 
@@ -152,14 +152,14 @@ WireDive is a combo traffic analysis exercise that contains various traces to he
 > 
 - trong shell port 4444 mình đã thấy được attacker truyền password này để dùng sudo
 
-![image.png](13b2dfcc-b7a8-448f-90df-4654041f8649.png)
+![image.png](./images/13b2dfcc-b7a8-448f-90df-4654041f8649.png)
 
 `*umR@Q%4V&RC`
 
 > *Q15: What is the codename of the target system's OS version?*
 > 
 
-![image.png](image%2013.png)
+![image.png](./images/image%2013.png)
 
 `bionic`
 
@@ -167,7 +167,7 @@ WireDive is a combo traffic analysis exercise that contains various traces to he
 > 
 - follow theo stream của shell thứ 2 mình thấy được nó đã hiển thị nội dung của /etc/password
 
-![image.png](5e7c344f-ef65-4e05-87a8-545cfab5852f.png)
+![image.png](./images/5e7c344f-ef65-4e05-87a8-545cfab5852f.png)
 
 - mỗi user là một dòng, tổng `31` dòng.
 
@@ -177,23 +177,23 @@ WireDive is a combo traffic analysis exercise that contains various traces to he
 > 
 - NTP- Network Time Protocol: là giao thức đồng bộ thời gian trên các máy, các máy sẽ gửi yêu cầu đến NTP server để đồng bộ thời gian.
 
-![image.png](image%2014.png)
+![image.png](./images/image%2014.png)
 
 `2003:51:6012:110::dcf7:123`
 
 > *Q18: What is the first IP address that is requested by the DHCP client?*
 > 
 
-![image.png](image%2015.png)
+![image.png](./images/image%2015.png)
 
 - client đã request một ip và bị từ chối, mở gói tin 1245 ra xem sẽ thấy được ip mà client đã yêu cầu.
 
-![image.png](image%2016.png)
+![image.png](./images/image%2016.png)
 
 > *Q19: What is the first authoritative name server returned for the domain that is being queried?*
 > 
 
-![image.png](image%2017.png)
+![image.png](./images/image%2017.png)
 
 - mình thấy client query [blog.webernetz.net](http://blog.webernetz.net) tới dns server cục bộ và được response một bản ghi A cùng với các Authoritative name server khác, authorative name server là một dns server quản lý trực tiếp tên miền mà client vừa query.
 
@@ -204,13 +204,13 @@ WireDive is a combo traffic analysis exercise that contains various traces to he
 - STP- Spanning Tree Protocol: giao thức để ngăn chặn vòng lặp trong mạng dùng switch. Khi một cổng trên switch thay đổi trạng thái, nó sẽ báo cho switch root cập nhật lại sơ đồ định tuyến (Topology) trên toàn hệ thống mạng.
 - filter stp.flags.tc == 1 để lọc ra Topology Change: yes
 
-![image.png](image%2018.png)
+![image.png](./images/image%2018.png)
 
 > *Q21: What is the port for CDP for **CCNP-LAB-S2**?*
 > 
 - CDP-Cisco Discovery Protocol: là giao thức độc quyền của Cisco để chia sẻ thông tin giữa các máy (như switch, Router, IP Phone, Firewall) và tự động khám phá ra các thiết bị Cisco khác đang cắm chung cây cáp.
 
-![image.png](image%2019.png)
+![image.png](./images/image%2019.png)
 
 `GigabitEthernet0/2`
 
@@ -218,11 +218,11 @@ WireDive is a combo traffic analysis exercise that contains various traces to he
 > 
 - filter vlan.id == 60 để lọc ra các vlan 60
 
-![image.png](image%2020.png)
+![image.png](./images/image%2020.png)
 
 - toàn bộ đều là giao thức STP, kiểm tra nội dung gói tin
 
-![image.png](image%2021.png)
+![image.png](./images/image%2021.png)
 
 - Root Identifier là định danh của switch root
 
@@ -233,7 +233,7 @@ WireDive is a combo traffic analysis exercise that contains various traces to he
 - IOS-Internetwork Operating System: là một hệ điều hành để chạy các thiết bị mạng
 - filter ra giao thức CDP
 
-![image.png](image%2022.png)
+![image.png](./images/image%2022.png)
 
 `12.1(22)EA14`
 
@@ -243,7 +243,7 @@ WireDive is a combo traffic analysis exercise that contains various traces to he
 
 filter hsrp2.group == 121 
 
-![image.png](image%2023.png)
+![image.png](./images/image%2023.png)
 
 `192.168.121.1`
 
@@ -253,7 +253,7 @@ filter hsrp2.group == 121
 - khi một thiết bị mới vào mạng thì nó sẽ chủ động gửi request để xin cấp ip
 - gói tin này chạy trên icmpv6, nên mình filter icmpv6.type == 133,
 
-![image.png](image%2024.png)
+![image.png](./images/image%2024.png)
 
 `3`
 
@@ -264,7 +264,7 @@ filter hsrp2.group == 121
 cdp contains "CCNP-LAB-S2"
 ```
 
-![image.png](image%2025.png)
+![image.png](./images/image%2025.png)
 
 `192.168.121.20`
 
@@ -272,13 +272,13 @@ cdp contains "CCNP-LAB-S2"
 > 
 - SNMP-Simple Network Management Protocol: là giao thức quản lý mạng đơn giản, chủ yếu đến admin cấu hình mạng trên các thiết bị mạng từ xa.
 
-![image.png](image%2026.png)
+![image.png](./images/image%2026.png)
 
 - gói get-request là snmp managerment yêu cầu snmp agent gửi thông tin cấu hình
 
-![image.png](image%2027.png)
+![image.png](./images/image%2027.png)
 
-![image.png](image%2028.png)
+![image.png](./images/image%2028.png)
 
 `FA0/1`
 
@@ -288,11 +288,11 @@ cdp contains "CCNP-LAB-S2"
 - ban đầu mình nghĩ đến giao thức snmp để quản lý các thiết bị mạng, nhưng mình tìm không ra.
 - sau đó mình nghĩ đến giao thức tftp cũng thường dùng để lấy và nạp cấu hình vào NVRAM trên các thiết bị mạng.
 
-![image.png](image%2029.png)
+![image.png](./images/image%2029.png)
 
 - mình thấy admin gửi cấu hình đến thiết bị mạng, sau đó thiết bị mạng gửi lại các thông tin xác nhận. Mình sẽ follow stream của thiết bị mạng gửi lại.
 
-![image.png](f1b3f905-9f3d-45b7-acc4-40af7be5dbb6.png)
+![image.png](./images/f1b3f905-9f3d-45b7-acc4-40af7be5dbb6.png)
 
 `2017-03-03 21:02`
 
@@ -301,11 +301,11 @@ cdp contains "CCNP-LAB-S2"
 - RADIUS-Remote Authentication Dial-In User: giao thức sử dụng máy chủ trung tâm để quản lý Authentication, Authorization, and Accounting (AAA) các thiết bị trong mạng.
 - giao thức này chạy trên udp
 
-![image.png](image%2030.png)
+![image.png](./images/image%2030.png)
 
 - follow udp stream thì mình thấy đoạn cấu hình radius server
 
-![image.png](image%2031.png)
+![image.png](./images/image%2031.png)
 
 `2001:DB8::1812`
 
@@ -316,66 +316,66 @@ bài này sử dụng https và trong file có secret_souce.txt, mình cần đ�
 > *Q30: What has been added to web interaction with **web01.fruitinc.xyz**?*
 > 
 
-![image.png](image%2032.png)
+![image.png](./images/image%2032.png)
 
 - follow http stream
 
-![image.png](image%2033.png)
+![image.png](./images/image%2033.png)
 
 `y2*Lg4cHe@Ps`
 
 > *Q31: What is the name of the photo that is viewed in slack?*
 > 
 
-![image.png](image%2034.png)
+![image.png](./images/image%2034.png)
 
-![image.png](image%2035.png)
+![image.png](./images/image%2035.png)
 
 `get_a_new_phone_today__720.jpg`
 
 > *Q32: What is the username and password to login to 192.168.2.1?*
 > 
 
-![image.png](image%2036.png)
+![image.png](./images/image%2036.png)
 
 - tìm kiếm với từ khóa “password” thì mình nhận được cái gói tin form-urlencoded, là những form do người dùng gửi lên với định dạng url encode.
 - follow http2 stream
 
-![image.png](image%2037.png)
+![image.png](./images/image%2037.png)
 
 `admin:Ac5R4D9iyqD5bSh`
 
 > *Q33: What is the certStatus for the certificate with a serial number of **07752cebe5222fcf5c7d2038984c5198**?*
 > 
 
-![image.png](image%2038.png)
+![image.png](./images/image%2038.png)
 
 - mình thấy có giao thức OCSP-Online Certificate Status Protocol: dùng để kiểm tra tính hợp lệ của chứng chỉ số theo thời gian thực.
 - các gói request để kiểm tra tính hợp lệ của chứng chỉ, các gói response sẽ chứa tính hợp lệ đó là certStatus
 
-![image.png](image%2039.png)
+![image.png](./images/image%2039.png)
 
-![image.png](image%2040.png)
+![image.png](./images/image%2040.png)
 
 `good`
 
 > *Q34: What is the email of someone who needs to change their password?*
 > 
 
-![image.png](image%2041.png)
+![image.png](./images/image%2041.png)
 
 - có form khả năng là thay đổi email
 
-![image.png](image%2042.png)
+![image.png](./images/image%2042.png)
 
 `jim.tomato@fruitinc.xyz`
 
 > *Q35: A service is assigned to an interface. What is the interface, and what is the service?*
 > 
 
-![image.png](image%2043.png)
+![image.png](./images/image%2043.png)
 
-![image.png](image%2044.png)
+![image.png](./images/image%2044.png)
 
 - mình thấy ở đây có thể là các form, mỗi input cách nhau bởi chuỗi số kia
 - mình thấy có input có name là interface và nội dung là lan, tức là interface ở đây là lan

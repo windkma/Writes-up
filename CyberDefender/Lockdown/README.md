@@ -1,4 +1,4 @@
-# Lockdown
+﻿# Lockdown
 
 #### Scenario
 
@@ -9,7 +9,7 @@ As the forensic examiner, you have three critical artefacts in hand: a PCAP capt
 > *Q1: After flooding the IIS host with rapid-fire probes, the attacker reveals their origin. Which IP address generated this reconnaissance traffic?*
 > 
 
-![image.png](image.png)
+![image.png](./images/image.png)
 
 - 10.0.2.4 gửi rất nhiều lưu lượng vào 10.0.2.15 bằng các port khác nhau
 
@@ -19,7 +19,7 @@ As the forensic examiner, you have three critical artefacts in hand: a PCAP capt
 > 
 - filter http rồi xem user-agent
 
-![image.png](image%201.png)
+![image.png](./images/image%201.png)
 
 `nmap`
 
@@ -27,7 +27,7 @@ As the forensic examiner, you have three critical artefacts in hand: a PCAP capt
 > 
 - filter smb2.cmd == 3, lọc ra các tree connect
 
-![image.png](image%202.png)
+![image.png](./images/image%202.png)
 
 `\\10.0.2.15\Documents, \\10.0.2.15\IPC$`
 
@@ -35,33 +35,33 @@ As the forensic examiner, you have three critical artefacts in hand: a PCAP capt
 > 
 - cmd = 5 lọc ra các gói tạo thư mục hoặc file
 
-![image.png](image%203.png)
+![image.png](./images/image%203.png)
 
 `shell.aspx`
 
 > *Q5: The newly planted shell calls back to the attacker over an uncommon but firewall-friendly port. Which listening port did the attacker use for the reverse shell?*
 > 
 
-![image.png](image%204.png)
+![image.png](./images/image%204.png)
 
 - mình thấy port 4443 có lượng packet nhiều bất thường
 
 > *Q6: Your memory snapshot captures the system’s kernel in situ, providing vital context for the breach. What is the kernel base address in the dump?*
 > 
 
-![image.png](image%205.png)
+![image.png](./images/image%205.png)
 
 `0xf80079213000`
 
 > *Q7: A trusted service launches an unfamiliar executable residing outside the usual IIS stack, signalling a persistence implant. What is the final full on-disk path of that executable?*
 > 
 
-![image.png](image%206.png)
+![image.png](./images/image%206.png)
 
 - dùng plugin windows.pstree thì mình thấy svchost.exe sinh ra w3wp.exe rồi lại sinh ra updatenow.exe
 - dịch vụ w3wp của iis thường không sinh ra tiếng trình nào, mà đường dẫn của updatenow.exe nằm ở thư mục start menu của người dùng
 
-![image.png](image%207.png)
+![image.png](./images/image%207.png)
 
 `C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup\updatenow.exe`
 
@@ -75,20 +75,20 @@ As the forensic examiner, you have three critical artefacts in hand: a PCAP capt
 
 [https://www.virustotal.com/gui/file/c25a6673a24d169de1bb399d226c12cdc666e0fa534149fc9fa7896ee61d406f/detection](https://www.virustotal.com/gui/file/c25a6673a24d169de1bb399d226c12cdc666e0fa534149fc9fa7896ee61d406f/detection)
 
-![image.png](image%208.png)
+![image.png](./images/image%208.png)
 
 `upx`
 
 > *Q10: Threat-intel analysis shows the malware beaconing to its command-and-control host. Which fully qualified domain name (FQDN) does it contact?*
 > 
 
-![image.png](image%209.png)
+![image.png](./images/image%209.png)
 
 `cp8nl.hyperhost.ua`
 
 > *Q11: Open-source intel associates that hash with a well-known commodity RAT. To which malware family does the sample belong?*
 > 
 
-![image.png](image%2010.png)
+![image.png](./images/image%2010.png)
 
 `AgentTesla`

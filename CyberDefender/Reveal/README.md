@@ -1,4 +1,4 @@
-# Reveal
+﻿# Reveal
 
 #### Scenario
 
@@ -11,7 +11,7 @@ You are a forensic investigator at a financial institution, and your SIEM flagge
 python3 vol.py -f ../192-Reveal.dmp windows.malfind
 ```
 
-![image.png](image.png)
+![image.png](./images/image.png)
 
 - mình thấy powershell có vẻ khả nghi nên kiểm tra cmd được nạp vào nó
     
@@ -19,7 +19,7 @@ python3 vol.py -f ../192-Reveal.dmp windows.malfind
     python3 vol.py -f ../192-Reveal.dmp windows.cmdline --pid 3692
     ```
     
-    ![image.png](image%201.png)
+    ![image.png](./images/image%201.png)
     
 - powershell được tạo để chạy lệnh net use để truy cập vào share file của attacker
 - sau đó lợi dụng rundll32 để chạy hàm entry trong 3435.dll
@@ -29,7 +29,7 @@ python3 vol.py -f ../192-Reveal.dmp windows.malfind
 > *Q2: Knowing the parent process ID (PPID) of the malicious process aids in tracing the process hierarchy and understanding the attack flow. What is the parent PID of the malicious process?*
 > 
 
-![image.png](image%202.png)
+![image.png](./images/image%202.png)
 
 `4120`
 
@@ -54,13 +54,13 @@ python3 vol.py -f ../192-Reveal.dmp windows.malfind
 python3 vol.py -f ../192-Reveal.dmp windows.getsids --pid 3692
 ```
 
-![image.png](image%203.png)
+![image.png](./images/image%203.png)
 
 `Elon` 
 
 > *Q7: Knowing the name of the malware family is essential for correlating the attack with known threats and developing appropriate defenses. What is the name of the malware family?*
 > 
 
-![image.png](image%204.png)
+![image.png](./images/image%204.png)
 
 `STRELASTEALER`

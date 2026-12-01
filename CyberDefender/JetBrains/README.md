@@ -1,4 +1,4 @@
-# JetBrains
+﻿# JetBrains
 
 #### Scenario
 
@@ -19,7 +19,7 @@ As part of the investigation, You are provided with a packet capture (PCAP) of t
     ```
     
 
-![image.png](image.png)
+![image.png](./images/image.png)
 
 - gói tin 24825 và 24826 có vẻ giống đường link để upload plugin
 
@@ -33,12 +33,12 @@ As part of the investigation, You are provided with a packet capture (PCAP) of t
     http and ip.addr == 23.158.56.196
     ```
     
-    ![image.png](image%201.png)
+    ![image.png](./images/image%201.png)
     
 - mình tìm được gói tin 24701 có vẻ cho mình thông tin về web server, đây là một lỗ hổng Path Traversal Bypass (chi tiết trong task 3).
 - follow http stream để lấy response của server.
 
-![image.png](image%202.png)
+![image.png](./images/image%202.png)
 
 - ghi nhận được trường server version là phiên bản của web server.
 
@@ -51,11 +51,11 @@ As part of the investigation, You are provided with a packet capture (PCAP) of t
 > 
 - kéo xuống dưới và ghi nhận được một api có vẻ liên quan đến quản lý users.
     
-    ![image.png](image%203.png)
+    ![image.png](./images/image%203.png)
     
 - follow http stream
     
-    ![image.png](image%204.png)
+    ![image.png](./images/image%204.png)
     
 - nó nằm trong cùng stream với câu trước, khi vào được /app/rest/server thì server trả về những đường link api nội bộ và trong đó có /app/rest/users để quản lý người dùng.
 - attacker đã truy cập được vào api này và tạo một tài khoản với quyền admin mới
@@ -66,7 +66,7 @@ As part of the investigation, You are provided with a packet capture (PCAP) of t
 > 
 - trong cùng stream task 3 và 4 thì mình tìm thấy attacker đã gửi upload file bằng đường dẫn `/admin/pluginUpload.html`
 
-![image.png](image%205.png)
+![image.png](./images/image%205.png)
 
 - nhìn vào body của gói tin request thì mình tìm được tên file mà attacker đã upload
 
@@ -76,11 +76,11 @@ As part of the investigation, You are provided with a packet capture (PCAP) of t
 > 
 - sau khi upload thì attacker đã truy cập vào plugin đó ở gói tin 25572
 
-![image.png](image%206.png)
+![image.png](./images/image%206.png)
 
 - mình chỉ cần xem thời gian của gói tin đó
 
-![image.png](image%207.png)
+![image.png](./images/image%207.png)
 
 `2024-06-30 08:03`
 
@@ -93,7 +93,7 @@ As part of the investigation, You are provided with a packet capture (PCAP) of t
     ```
     
 
-![image.png](image%208.png)
+![image.png](./images/image%208.png)
 
 - sau một hồi tìm kiếm thì mình tìm thấy gói tin này với lệnh
     
@@ -116,7 +116,7 @@ As part of the investigation, You are provided with a packet capture (PCAP) of t
 > 
 - mình tìm thấy các lệnh
 
-![image.png](image%209.png)
+![image.png](./images/image%209.png)
 
 ```jsx
 docker run --rm -it --privileged ubuntu

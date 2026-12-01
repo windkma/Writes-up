@@ -1,4 +1,4 @@
-# BlackEnergy
+﻿# BlackEnergy
 
 #### Scenario
 
@@ -11,7 +11,7 @@ A multinational corporation has suffered a cyber attack, resulting in the theft 
  ./vol2 -f ../CYBERDEF-567078-20230213-171333.raw imageinfo
 ```
 
-![image.png](image.png)
+![image.png](./images/image.png)
 
 `WinXPSP2x86`
 
@@ -22,14 +22,14 @@ A multinational corporation has suffered a cyber attack, resulting in the theft 
 ./vol2 -f ../CYBERDEF-567078-20230213-171333.raw pslist
 ```
 
-![image.png](image%201.png)
+![image.png](./images/image%201.png)
 
 - câu hỏi chỉ hỏi những process đang chạy nên đáp án là `19`
 
 > *Q3: What is the process ID of **`cmd.exe`**?*
 > 
 
-![image.png](image%202.png)
+![image.png](./images/image%202.png)
 
 `1960`
 
@@ -46,7 +46,7 @@ A multinational corporation has suffered a cyber attack, resulting in the theft 
 ./vol2 -f ../CYBERDEF-567078-20230213-171333.raw malfind
 ```
 
-![image.png](image%203.png)
+![image.png](./images/image%203.png)
 
 - mình thấy process svchost.exe có Protection memory là RWX, PrivateMemory: 1 nghĩa là một vùng nhớ private nhưng lại là một file .exe (vì header là MZ).
 - một file .exe thường nằm ở ngay đầu của Virtual Address Space của một tiến trình trên RAM, nên nó không thể nằm trong vùng Private Memory được.
@@ -62,7 +62,7 @@ A multinational corporation has suffered a cyber attack, resulting in the theft 
 
 - handles là plugin để liệt kê tất cả các handles mà process đang nắm giữ, t- file là tham số để liệt kê chỉ những handles là tệp tin.
 
-![image.png](image%204.png)
+![image.png](./images/image%204.png)
 
 - str.sys là driver ko tồn tại trên hệ thống.
 
@@ -77,7 +77,7 @@ A multinational corporation has suffered a cyber attack, resulting in the theft 
 
 - ldrmodules (loader modules) là plugin liệt kê các module được load của một tiến trình.
 
-![image.png](image%205.png)
+![image.png](./images/image%205.png)
 
 - Windows loader sẽ dữ 3 danh sách liên kết trong PEB để theo dõi các module/dll được nạp vào process
     - InLoadOrderModuleList: list sắp các module theo thứ tự được load vào process.
@@ -91,7 +91,7 @@ A multinational corporation has suffered a cyber attack, resulting in the theft 
 > 
 - kết quả của plugin malfind tìm được ở trên chỉ ra một vùng nhớ của svchost.exe là độc hại (vì nó có protection memory là RWX, nằm trong vùng private, và là file thực thi)
 
-![image.png](image%206.png)
+![image.png](./images/image%206.png)
 
 - đây có thể là file msxml3r.dll bị tiêm mình tìm được ở câu trên, và base address của nó là `0x980000`
 - còn address nằm trong lệnh ldrmodules ở câu trên có thể đã bị attacker chỉnh sửa.

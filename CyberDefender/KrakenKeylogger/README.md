@@ -1,4 +1,4 @@
-# KrakenKeylogger
+﻿# KrakenKeylogger
 
 #### Scanario
 
@@ -10,14 +10,14 @@ The helper's demand for payment revealed that he was a threat actor. The company
 > 
 - mình tìm thử history của Chrome và Edge nhưng không có. Vì đề bài nói là web nên có thể ứng dụng này chưa được tải về, nên mình tìm thử trong \Users\OMEN\AppData\Local\Microsoft\Windows\Notifications\wpndatabase.db chứa thông báo của windows.
 
-![image.png](image.png)
+![image.png](./images/image.png)
 
 `Telegram`
 
 > *Q2: What is the password for the protected ZIP file sent by the attacker to the employee?*
 > 
 
-![image.png](image%201.png)
+![image.png](./images/image%201.png)
 
 - một người dùng tên là Nawaf gửi tin nhắn telegram với nội dung là “ 📎 our project templet test.zip,pass:@1122d”, tức là một file đính kèm cùng với password để giải nén file đó.
 
@@ -28,16 +28,16 @@ The helper's demand for payment revealed that he was a threat actor. The company
 - mình thử kiểm tra file test.zip khi nạn nhân tải về và thấy có file templet.lnk
 - khi sử dụng LECmd để kiểm tra file shortcut này
 
-![image.png](image%202.png)
+![image.png](./images/image%202.png)
 
 - file shortcut này được link tới powershell.exe kèm agrument, nội dung của agrument này có vẻ như bị obfuscate và bị tràn ra cả trường Icon Location, có thể nội dung của agrument này còn dài hơn nên mình đổi sang sử dụng strings -el với file templet.lnk này luôn
 
-![image.png](image%203.png)
+![image.png](./images/image%203.png)
 
 - mình thấy có sử dụng wget nên biến sau đó $NpzibtULgyi có thể chứa domain mình cần tìm.
 - vì không thể deofuscate nên mình thử dùng powershell ISE để chạy lệnh wget và các hàm phụ thuộc của nó, sau đó dùng Write-Host để in biến $NpzibtULgyi ra.
 
-![image.png](image%204.png)
+![image.png](./images/image%204.png)
 
 `masherofmasters.cyou`
 
@@ -46,11 +46,11 @@ The helper's demand for payment revealed that he was a threat actor. The company
 - LOLAPPS: Living Of the Land Application:  là sử dụng những app hợp pháp trên windows để thực hiện hành vi trái phép, khác với LOLBins là sử dụng những file thực thi hợp pháp.
 - mình kiểm tra những app có sẵn trên máy trong Users/OMEN/AppData/Roaming.
 
-![image.png](image%205.png)
+![image.png](./images/image%205.png)
 
 - Greenshot là một ứng dụng để chụp ảnh màn hình
 
-![image.png](image%206.png)
+![image.png](./images/image%206.png)
 
 - trong phần ExternalCommand của file cấu hình Greenshot.ini cho phép ứng dụng này sau khi chụp xong sẽ tự chạy MS Paint để chỉnh sửa ảnh đó.
 - attacker đã chèn thêm lệnh vào sau trường Commands
@@ -72,4 +72,4 @@ The helper's demand for payment revealed that he was a threat actor. The company
 > 
 - mình kiểm tra ad.trace của anydesk với từ khóa Logged in
 
-![image.png](image%207.png)
+![image.png](./images/image%207.png)
